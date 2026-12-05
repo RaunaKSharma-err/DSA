@@ -1,14 +1,11 @@
-def maxArea(height):
-    left = 0
-    right = len(height) - 1
-    maxi = 0
-    while left < right:
-        area = (right - left) * min(height[left], height[right])
-        maxi = max(maxi, area)
-        if height[left] < height[right]:
-            left += 1
+def resultingString(s):
+    stack = []
+    for ch in s:
+        if stack and (abs(ord(stack[-1])-ord(ch))==1
+         or {stack[-1],ch}=={'a','z'}):
+            stack.pop()
         else:
-            right -= 1
-    return maxi
-
-print(maxArea([1,1]))
+            stack.append(ch)
+    return "".join(stack)
+        
+print(resultingString("zadb"))

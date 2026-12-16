@@ -1,16 +1,23 @@
-def countPyramids(grid):
-    m, n = len(grid), len(grid[0])
-    def count(grid):
-        dp = [row[:] for row in grid]
-        ans = 0
-        for r in range(m - 2, -1, -1):
-            for c in range(1, n - 1):
-                if grid[r][c] == 1:
-                    dp[r][c] = 1 + min(dp[r + 1][c - 1],dp[r + 1][c],dp[r + 1][c + 1])
-                    ans += dp[r][c] - 1
-        return ans
-    normal = count(grid)
-    inverted = count(grid[::-1])
-    return normal + inverted
+def longestSubarray(nums):
+    change=True
+    count=1 
+    maxi=0
+    for i in range(1,len(nums)):
+        if nums[i-1] <= nums[i]:
+            count+=1
+        else:
+            if i+1 == len(nums)-2:
+                maxi = max(maxi,count+1)
+                return maxi
+            if nums[i-1] <= nums[i+1] and change==True:
+                count+=1
+                change=False
+            else:
+                if change:
+                    maxi = max(maxi,count+1)
+                count=1
+                change=True
+        maxi = max(maxi,count)
+    return maxi
 
-print(countPyramids([[1,1,1,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,0,0,1]]))
+print(longestSubarray([1,2,3,1,2,4,5,6,7,8,2]))

@@ -1,23 +1,17 @@
-def longestSubarray(nums):
-    change=True
-    count=1 
-    maxi=0
-    for i in range(1,len(nums)):
-        if nums[i-1] <= nums[i]:
-            count+=1
-        else:
-            if i+1 == len(nums)-2:
-                maxi = max(maxi,count+1)
-                return maxi
-            if nums[i-1] <= nums[i+1] and change==True:
-                count+=1
-                change=False
-            else:
-                if change:
-                    maxi = max(maxi,count+1)
-                count=1
-                change=True
-        maxi = max(maxi,count)
-    return maxi
+def multiply(num1, num2):
+    if num1 == "0" or num2 == "0":
+        return "0"
 
-print(longestSubarray([1,2,3,1,2,4,5,6,7,8,2]))
+    n1 = len(num1)
+    n2 = len(num2)
+    result = [0] * (n1 + n2)
+
+    for i in range(n1 - 1, -1, -1):
+        for j in range(n2 - 1, -1, -1):
+            mul = int(num1[i]) * int(num2[j])
+            total = mul + result[i + j + 1]
+            result[i + j + 1] = total % 10
+            result[i + j] += total // 10
+    return ''.join(map(str, result)).lstrip('0')
+
+print(multiply("123", "456"))

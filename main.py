@@ -1442,25 +1442,50 @@ def countPyramids(grid):
 print(countPyramids([[1,1,1,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,0,0,1]]))
 
 def longestSubarray(nums):
-    change=True
-    count=1 
-    maxi=0
-    for i in range(1,len(nums)):
-        if nums[i-1] <= nums[i]:
-            count+=1
+    n = len(nums)
+    if n <= 2:
+        return n
+    left = [0] * n
+    right = [0] * n
+
+    for i in range(n):
+        left[i] = 1
+        right[i] = 1
+    for i in range(1, n):
+        if nums[i] >= nums[i-1]:
+            left[i] = left[i-1] + 1
+    for i in range(n-2, -1, -1):
+        if nums[i] <= nums[i+1]:
+            right[i] = right[i+1] + 1
+
+    ans = max(left)
+    for i in range(n):
+        l = left[i-1] if i > 0 else 0
+        r = right[i+1] if i < n-1 else 0
+        if i == 0 or i == n-1:
+            ans = max(ans, l + r + 1)
+        elif nums[i-1] <= nums[i+1]:
+            ans = max(ans, l + r + 1)
         else:
-            if i+1 == len(nums)-2:
-                maxi = max(maxi,count+1)
-                return maxi
-            if nums[i-1] <= nums[i+1] and change==True:
-                count+=1
-                change=False
-            else:
-                if change:
-                    maxi = max(maxi,count+1)
-                count=1
-                change=True
-        maxi = max(maxi,count)
-    return maxi
+            ans = max(ans, max(l, r) + 1)
+    return min(ans, n)
 
 print(longestSubarray([1,2,3,1,2,4,5,6,7,8,2]))
+
+def multiply(num1, num2):
+    if num1 == "0" or num2 == "0":
+        return "0"
+
+    n1 = len(num1)
+    n2 = len(num2)
+    result = [0] * (n1 + n2)
+
+    for i in range(n1 - 1, -1, -1):
+        for j in range(n2 - 1, -1, -1):
+            mul = int(num1[i]) * int(num2[j])
+            total = mul + result[i + j + 1]
+            result[i + j + 1] = total % 10
+            result[i + j] += total // 10
+    return ''.join(map(str, result)).lstrip('0')
+
+print(multiply("123", "456"))

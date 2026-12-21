@@ -1521,3 +1521,13 @@ def subArrayRanges(nums):
         return total
     return calculate(True) - calculate(False)
 print(subArrayRanges([1,2,3]))
+
+def groupAnagrams(strs):
+    hashmap = {}
+    for word in strs:
+        key = "".join(sorted(word))
+        if key not in hashmap:
+            hashmap[key] = []
+        hashmap[key].append(word)
+    return list(hashmap.values())
+print(groupAnagrams(["eat","tea","tan","ate","nat","bat"]))

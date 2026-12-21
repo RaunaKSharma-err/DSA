@@ -1,19 +1,9 @@
-def subArrayRanges(nums):
-    n = len(nums)
-    def calculate(is_max):
-        stack = []
-        total = 0
-        for i in range(n + 1):
-            while stack and (
-                i == n or
-                (nums[stack[-1]] < nums[i] if is_max
-                 else nums[stack[-1]] > nums[i])
-            ):
-                mid = stack.pop()
-                left = stack[-1] if stack else -1
-                right = i
-                total += nums[mid] * (mid - left) * (right - mid)
-            stack.append(i)
-        return total
-    return calculate(True) - calculate(False)
-print(subArrayRanges([1,2,3]))
+def groupAnagrams(strs):
+    hashmap = {}
+    for word in strs:
+        key = "".join(sorted(word))
+        if key not in hashmap:
+            hashmap[key] = []
+        hashmap[key].append(word)
+    return list(hashmap.values())
+print(groupAnagrams(["eat","tea","tan","ate","nat","bat"]))

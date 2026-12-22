@@ -1,9 +1,7 @@
-def groupAnagrams(strs):
-    hashmap = {}
-    for word in strs:
-        key = "".join(sorted(word))
-        if key not in hashmap:
-            hashmap[key] = []
-        hashmap[key].append(word)
-    return list(hashmap.values())
-print(groupAnagrams(["eat","tea","tan","ate","nat","bat"]))
+from collections import Counter
+def minDeletion(s, k):
+    words = sorted(Counter(s).values())
+    n = len(words)
+    return sum(words[:n-k]) if n > k else 0
+
+print(minDeletion("uxyhf",7))

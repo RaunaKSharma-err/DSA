@@ -1,17 +1,13 @@
-def findMaxAverage(nums, k):
-    n = len(nums)
-    if n==1:
-        return float(nums[0])
-    if n==0:
-        return 0
-    left = 0
-    right = k
-    total = sum(nums[:k])
-    maxi = total/k
-    while right < n:
-        total = total+nums[right]-nums[left]
-        maxi = max(maxi,total/k)
-        right+=1
-        left+=1
-    return maxi
-print(findMaxAverage([],4))
+def bulbSwitch(n):
+    # nums = [True]*n
+    # for i in range(2,n):
+    #     for j in range(i,n,i):
+    #         if i == 2:
+    #             if j%2==0:
+    #                 nums[j]=False
+    #         else:
+    #             nums[j]= not nums[j]
+                
+    # return sum(nums)
+    return int(n**0.5)
+print(bulbSwitch(10))

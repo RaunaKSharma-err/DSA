@@ -1,13 +1,11 @@
-def bulbSwitch(n):
-    # nums = [True]*n
-    # for i in range(2,n):
-    #     for j in range(i,n,i):
-    #         if i == 2:
-    #             if j%2==0:
-    #                 nums[j]=False
-    #         else:
-    #             nums[j]= not nums[j]
-                
-    # return sum(nums)
-    return int(n**0.5)
-print(bulbSwitch(10))
+def toggleLightBulbs(bulbs):
+    hashmap = {}
+    for i in range(len(bulbs)):
+        hashmap[bulbs[i]] = hashmap.get(bulbs[i],0)+1
+    res = []
+    for i in hashmap:
+        if hashmap[i] % 2 != 0:
+            res.append(i)
+    return res
+
+print(toggleLightBulbs([10,10]))

@@ -1585,3 +1585,34 @@ def toggleLightBulbs(bulbs):
     return res
 
 print(toggleLightBulbs([10,10]))
+
+def minLights(lights):
+    n = len(lights)
+    diff = [0] * (n + 1)
+    for i, v in enumerate(lights):
+        if v > 0:
+            left = max(0, i - v)
+            right = min(n - 1, i + v)
+
+            diff[left] += 1
+            diff[right + 1] -= 1
+
+    mini = 0
+    count = 0
+    coverage = 0
+    for i in range(n):
+        coverage += diff[i]
+        if coverage == 0:
+            count += 1
+            if count == 3:
+                mini += 1
+                count = 0
+        else:
+            if count > 0:
+                mini += 1
+                count = 0
+    if count > 0:
+        mini += 1
+    return mini
+
+print(minLights([0,0,0,2,0,3,0,0]))

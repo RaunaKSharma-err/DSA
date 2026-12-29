@@ -1616,3 +1616,30 @@ def minLights(lights):
     return mini
 
 print(minLights([0,0,0,2,0,3,0,0]))
+
+# Definition for singly-linked list.
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def swapPairs(head):
+    if not head or not head.next:
+        return head
+
+    node1 = head
+    head = head.next
+    node2 = head
+    prev = None
+
+    while node1 and node2:
+        temp = node2.next
+        node1.next, node2.next = temp, node1
+        if prev:
+            prev.next = node2
+        prev = node1
+        node1 = temp
+        if node1:
+            node2 = node1.next
+    return head
+print(swapPairs())
